@@ -1,0 +1,14 @@
+novovu-workshop-core/
+├── docs/                 # Documentation (Flowcharts & Layouts)
+│   └── architecture.md   # System design explanation
+├── src/                  # Source code
+│   ├── interfaces/       # Defined contracts (Technical design)
+│   ├── services/         # Business logic
+│   ├── utils/            # Shared helpers
+│   └── index.ts          # Entry point
+├── tests/                # Verification (Unit & Integration)
+│   └── workshop.test.ts
+├── .gitignore
+├── package.json
+├── README.md             # Technical onboarding guide
+└── tsconfig.json
