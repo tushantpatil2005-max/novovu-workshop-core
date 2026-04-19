@@ -1,0 +1,1 @@
+# novovu-workshop-core
