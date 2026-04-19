@@ -1,0 +1,17 @@
+// src/interfaces/IWorkshop.ts
+
+export type ToolStatus = 'available' | 'in-use' | 'maintenance';
+
+export interface ITool {
+    id: string;
+    name: string;
+    category: string;
+    status: ToolStatus;
+}
+
+export interface IWorkshopSession {
+    id: string;
+    title: string;
+    instructorId: string;
+    assignedTools: ITool[];
+}
