@@ -1,0 +1,29 @@
+// src/services/WorkshopService.ts
+import { ITool, IWorkshopSession } from '../interfaces/IWorkshop';
+
+export class WorkshopService {
+    private tools: ITool[] = [];
+
+    /**
+     * Requirement: Systematic approach to creative solutions.
+     * Logic: Assigns available tools to a workshop session.
+     */
+    public assignToolsToSession(session: IWorkshopSession, toolIds: string[]): IWorkshopSession {
+        const selectedTools = this.tools.filter(t => 
+            toolIds.includes(t.id) && t.status === 'available'
+        );
+
+        if (selectedTools.length !== toolIds.length) {
+            throw new Error("One or more requested tools are unavailable or do not exist.");
+        }
+
+        // Update status to 'in-use' (Simulating persistence)
+        selectedTools.forEach(t => t.status = 'in-use');
+        
+        return { ...session, assignedTools: selectedTools };
+    }
+
+    public addTool(tool: ITool): void {
+        this.tools.push(tool);
+    }
+}
