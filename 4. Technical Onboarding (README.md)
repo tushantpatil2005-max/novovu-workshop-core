@@ -1,0 +1,14 @@
+# Novovu Workshop Core
+
+## Project Overview
+This system manages tool assignments and session scheduling for the Novovu Workshop.
+
+## Getting Started
+1. **Prerequisites**: Node.js (v18+)
+2. **Installation**: `npm install`
+3. **Run Tests**: `npm test`
+
+## Systematic Approach
+- **Coding Standards**: All code must follow the defined TypeScript interfaces in `/interfaces`.
+- **Documentation**: New features must include a flowchart description in `/docs` before implementation.
+- **Verification**: 100% test coverage is required for all business logic in `services/`.
