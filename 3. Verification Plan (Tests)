@@ -1,0 +1,29 @@
+// tests/workshop.test.ts
+import { WorkshopService } from '../src/services/WorkshopService';
+import { ITool, IWorkshopSession } from '../src/src/interfaces/IWorkshop';
+
+describe('Novovu Workshop Service Verification', () => {
+    let service: WorkshopService;
+
+    beforeEach(() => {
+        service = new WorkshopService();
+        service.addTool({ id: 'T1', name: 'Hammer', category: 'Hand Tool', status: 'available' });
+    });
+
+    test('Should successfully assign available tools to a session', () => {
+        const mockSession: IWorkshopSession = { id: 'S1', title: 'Woodworking 101', instructorId: 'INS1', assignedTools: [] };
+        const updatedSession = service.assignToolsToSession(mockSession, ['T1']);
+        
+        expect(updatedSession.assignedTools[0].id).toBe('T1');
+        expect(updatedSession.assignedTools[0].status).toBe('in-use');
+    });
+
+    test('Should throw error if tool is already in-use', () => {
+        const mockSession: IWorkshopSession = { id: 'S1', title: 'Session', instructorId: 'I1', assignedTools: [] };
+        service.assignToolsToSession(mockSession, ['T1']); // First use
+        
+        expect(() => {
+            service.assignToolsToSession(mockSession, ['T1']); // Second use attempt
+        }).toThrow("One or more requested tools are unavailable");
+    });
+});
